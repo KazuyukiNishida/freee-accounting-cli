@@ -1,0 +1,18 @@
+{
+  "_comment": "freee 共通CLI のローカル設定の雛形（事務所ごとの値・実物は git 管理外）。コピーして ~/.config/freee-mcp/local_config.json に置くか、環境変数 FREEE_LOCAL_CONFIG でパスを指す。認証の config.json / tokens.json とは別ファイル。'_' で始まるキーは説明で、読まれない。無くても道具は動く（下の各項目の既定値で動く）。",
+  "_comment_api_tag_ids": "事業所ID → その事業所の「API登録」メモタグID。表に無い事業所は GET /api/1/tags で名前「API登録」を探す（既定: 空＝全事業所 GET で探す）",
+  "api_tag_ids": {
+    "1000001": 5000001
+  },
+  "_comment_audit_log_dir": "監査ログ（audit_YYYY-MM.jsonl）の保存先。作業コピーから動かしても同じ場所に書きたいときに絶対パスで指定（既定: リポジトリ直下の logs/）",
+  "audit_log_dir": "/path/to/logs",
+  "_comment_selftest_company_id": "freee_client.py selftest（疎通確認）で GET する事業所（既定: 未設定＝selftest は止まる）",
+  "selftest_company_id": 1000001,
+  "monitoring": {
+    "_comment": "月次モニタリング（monitoring/scripts）。inactive_names＝companies.json 生成時に active=false にする事業所名（既定: 空）。seed_company_id＝接続全社の一覧（GET /api/1/companies）を取るときにクライアントを起こす事業所（既定: 未設定。公開版では必須）",
+    "inactive_names": [
+      "株式会社サンプル"
+    ],
+    "seed_company_id": 1000001
+  }
+}

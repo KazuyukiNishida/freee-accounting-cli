@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ローカル設定の実物（雛形 local_config.example.json だけを管理する）
+local_config.json
+
+# 監査ログ・実行結果（会計データを含むので管理しない）
+logs/
+*.result.json
+*.approved
+*.log
+
+# freee 公式 OpenAPI スキーマ（同梱しない。README の手順で各自が置く）
+reference/
+
+# 月次モニタリングの設定・取得データ・生成物（事業所の実データ）
+monitoring/config/
+monitoring/data/
+monitoring/dashboard/
+monitoring/logs/
+
+# ジョブ JSON の置き場の例（会計データを含みうる）
+jobs/
+
+# OS・エディタ
+.DS_Store
+.idea/
+.vscode/
